@@ -1,0 +1,6 @@
+{
+  "name": "ROSENOIRE",
+  "description": "Founded in Paris. Quiet confidence. Unforgettable presence. Architectural outerwear and tailoring with made-to-measure garment sizing and private client concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private client account profile for a signed-in ROSENOIRE customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedMeasurementProfile": {
+      "title": "SavedMeasurementProfile",
+      "description": "Saved made-to-measure flat garment dimensions owned by a signed-in client.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["cm", "in"]
+        },
+        "width": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "unit", "width", "length", "createdAt"]
+    },
+    "ClientEnquirySummary": {
+      "title": "ClientEnquirySummary",
+      "description": "Private order enquiry summary saved to a signed-in client account for quick tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["EUR"]
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["enquiry_received", "fit_confirmed", "in_production", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "reference",
+        "customerName",
+        "customerEmail",
+        "subtotal",
+        "currency",
+        "itemCount",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-isolated client account profile containing PII (displayName, email, photoURL)."
+    },
+    "/users/{userId}/measurements/{profileId}": {
+      "schema": { "$ref": "#/entities/SavedMeasurementProfile" },
+      "description": "Client-owned saved garment measurement blocks (width & length in cm or in)."
+    },
+    "/users/{userId}/enquiries/{orderId}": {
+      "schema": { "$ref": "#/entities/ClientEnquirySummary" },
+      "description": "Client-owned private enquiry reference history linked to /api/orders tracking."
+    }
+  }
+}

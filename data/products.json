@@ -1,0 +1,194 @@
+[
+  {
+    "id": "rn-orbital-emblem-blazer",
+    "name": "Rosette Emblem Concealed-Placket Jacket",
+    "category": "Tailoring",
+    "price": 3800,
+    "currency": "EUR",
+    "description": "Tailored in Paris with a Lyon silk-satin collar, concealed horn-button placket, and luminous gold-thread rosette & RN emblem embroidery across the shoulder, sleeve, and hem.",
+    "fabric": "400gsm Obsidian Virgin Wool · Lyon Silk-Satin Collar",
+    "image": "/assets/aistudio/j1_e1520bec.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, closed)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Fasten the concealed placket of a structured tailored jacket you own, lay it flat, and measure straight across the chest just below the armholes."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-lattice-monogram-blazer",
+    "name": "Vendôme Monogram Lattice Blazer",
+    "category": "Tailoring",
+    "price": 3400,
+    "currency": "EUR",
+    "description": "Architectural four-button tailored blazer cut in custom-loomed diagonal RN and rose lattice jacquard with sculpted Parisian shoulders, horn buttons, and twin flap pockets.",
+    "fabric": "Custom-Loomed RN Jacquard Virgin Wool · Silk-Cupro Lining",
+    "image": "/assets/aistudio/j2_fdd44ecd.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, buttoned)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Button a favourite tailored jacket flat on a smooth surface without stretching before measuring chest width and full length."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-atelier-jacquard-jacket",
+    "name": "Saint-Honoré Jacquard Four-Button Jacket",
+    "category": "Tailoring",
+    "price": 3450,
+    "currency": "EUR",
+    "description": "Structured four-button silhouette in deep charcoal RN rosette lattice weave with hand-set horn buttons, crisp lapel roll, and breathable silk-cupro lining.",
+    "fabric": "High-Twist Charcoal Jacquard Wool · Silk-Cupro Lining",
+    "image": "/assets/aistudio/j3_8c915baa.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, buttoned)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Measure a structured four-button jacket laid flat from pit to pit and from the high shoulder point to the bottom hem."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-spaced-monogram-blazer",
+    "name": "Signature RN Embroidered Four-Button Blazer",
+    "category": "Tailoring",
+    "price": 3150,
+    "currency": "EUR",
+    "description": "Restrained four-button tailored blazer in fine charcoal merino wool punctuated by wide-spaced champagne RN monograms and hand-worked rose rosette insignia.",
+    "fabric": "Super 130s Charcoal Merino Wool · Champagne Thread Insignia",
+    "image": "/assets/aistudio/j4_f87c67df.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, buttoned)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Lay a well-fitting blazer flat with buttons fastened; our Paris master cutters verify ease allowance before cutting."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-snap-storm-overshirt",
+    "name": "Storm-Placket Virgin Wool Overshirt",
+    "category": "Outerwear",
+    "price": 2450,
+    "currency": "EUR",
+    "description": "Clean-lined point-collar overshirt jacket featuring a concealed two-way zip beneath a matte snap storm placket, welt pockets, and signature RN rosette motif.",
+    "fabric": "Brushed Obsidian Wool-Twill · Satin Twill Lining",
+    "image": "/assets/aistudio/j5_93d8567f.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Zip or snap a comparable overshirt flat on a smooth table to capture pit-to-pit width and shoulder-to-hem length."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-monogram-harrington-black",
+    "name": "Black Monogram Zip Blouson",
+    "category": "Outerwear",
+    "price": 2350,
+    "currency": "EUR",
+    "description": "Supple Harrington-inspired zip blouson crafted in lightweight black virgin wool with elasticated cuffs and waist, buttoned flap pockets, and all-over RN rosette jacquard.",
+    "fabric": "320gsm Tropical Black Virgin Wool · Silk-Viscose Lining",
+    "image": "/assets/aistudio/j6_c619ce1a.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to ribbed hem)",
+      "note": "Zip a favourite blouson closed and lay it flat without pulling the gathered waistband."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-charcoal-zip-field-jacket",
+    "name": "Charcoal Heavy-Wool Zip Field Jacket",
+    "category": "Outerwear",
+    "price": 2750,
+    "currency": "EUR",
+    "description": "Substantial brushed-charcoal zip jacket finished with a tonal calf-suede collar, palladium-tone two-way zipper, angled flap pockets, and spaced RN rosette insignia.",
+    "fabric": "440gsm Felted Charcoal Virgin Wool · Tonal Calf-Suede Collar",
+    "image": "/assets/aistudio/j7_def43e5f.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Jacket length (shoulder point to hem)",
+      "note": "Measure an outerwear piece laid flat across the chest; our cutters calibrate ease for fine knitwear layering."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-noir-suede-collar-blouson",
+    "name": "Black & Cognac Suede-Collar Monogram Blouson",
+    "category": "Outerwear",
+    "price": 2950,
+    "currency": "EUR",
+    "description": "Signature black RN monogram wool blouson contrasted with a supple cognac calf-suede collar, horn-buttoned side flap pockets, and gathered hem.",
+    "fabric": "Black Virgin Wool Jacquard · Cognac Calf-Suede Collar",
+    "image": "/assets/aistudio/j8_9d6030d9.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to hem)",
+      "note": "Close the centre zip and smooth the blouson flat before measuring across the chest and down from the shoulder."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-camel-suede-collar-blouson",
+    "name": "Camel & Espresso Suede-Collar Blouson",
+    "category": "Outerwear",
+    "price": 3100,
+    "currency": "EUR",
+    "description": "Warm camel-tan virgin wool blouson woven with ivory RN and rosette emblems, anchored by a supple espresso suede collar and horn-buttoned flap pockets.",
+    "fabric": "Camel Virgin Wool Jacquard · Espresso Calf-Suede Collar",
+    "image": "/assets/aistudio/j9_5ef8ec07.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to hem)",
+      "note": "Measure a zipped blouson laid flat; our concierge will confirm drape and sleeve balance prior to cutting."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-navy-suede-collar-blouson",
+    "name": "Midnight Navy Suede-Collar Monogram Blouson",
+    "category": "Outerwear",
+    "price": 2950,
+    "currency": "EUR",
+    "description": "Deep midnight navy virgin wool blouson featuring champagne-stone RN monogram weaving, dark chocolate calf-suede collar, and concealed elasticated hem.",
+    "fabric": "Midnight Navy Virgin Wool Jacquard · Chocolate Suede Collar",
+    "image": "/assets/aistudio/j10_70143a3e.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to hem)",
+      "note": "Zip a comparable jacket flat on a table and measure straight from pit to pit and shoulder to hem."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-espresso-suede-collar-blouson",
+    "name": "Espresso Brown Suede-Collar Blouson",
+    "category": "Outerwear",
+    "price": 2950,
+    "currency": "EUR",
+    "description": "Rich espresso-mahogany virgin wool blouson patterned with champagne RN and rose emblems, finished with a dark umber suede collar and brushed palladium hardware.",
+    "fabric": "Espresso Virgin Wool Jacquard · Umber Calf-Suede Collar",
+    "image": "/assets/aistudio/j11_d1ca2934.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to hem)",
+      "note": "Capture flat garment width and length in cm or inches; our tailors review tolerance before cutting."
+    },
+    "active": true
+  },
+  {
+    "id": "rn-olive-suede-collar-blouson",
+    "name": "Olive Moss Suede-Collar Monogram Blouson",
+    "category": "Outerwear",
+    "price": 2950,
+    "currency": "EUR",
+    "description": "Muted olive-moss virgin wool blouson with sand-ivory RN rosette motif, paired with an espresso calf-suede collar and horn-buttoned welt pockets.",
+    "fabric": "Olive Moss Virgin Wool Jacquard · Espresso Suede Collar",
+    "image": "/assets/aistudio/j12_d13dccda.png",
+    "measurementGuidance": {
+      "widthLabel": "Chest width laid flat (pit to pit, zipped)",
+      "lengthLabel": "Blouson length (shoulder point to hem)",
+      "note": "Measure a zipped outerwear piece laid flat without stretching the fabric."
+    },
+    "active": true
+  }
+]

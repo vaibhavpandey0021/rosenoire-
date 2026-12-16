@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ivory: #F6F2EA;
+  --color-ivory-surface: #ECE4D5;
+  --color-stone-border: #D6CBBA;
+  --color-stone-muted: #5C5449;
+  --color-charcoal: #0B0B0C;
+  --color-charcoal-soft: #1E1B1A;
+  --color-bronze: #9E7E4B;
+  --color-bordeaux: #4B1E26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F6F2EA;
+    color: #141110;
+  }
+
+  body {
+    background-image:
+      radial-gradient(1200px 620px at 15% -5%, rgba(255, 253, 249, 0.92) 0%, transparent 65%),
+      radial-gradient(900px 520px at 90% 10%, rgba(75, 30, 38, 0.045) 0%, transparent 60%);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Architectural 3D stone & parchment plinths */
+  .rn-surface-3d {
+    background: linear-gradient(180deg, #FAF7F0 0%, #ECE4D5 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(75, 30, 38, 0.08),
+      0 2px 6px rgba(11, 11, 12, 0.05),
+      0 14px 28px -14px rgba(11, 11, 12, 0.16),
+      0 22px 42px -22px rgba(75, 30, 38, 0.12);
+  }
+
+  .rn-panel-3d {
+    background: linear-gradient(180deg, #FBF8F2 0%, #F4EFE4 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 18px 46px -14px rgba(11, 11, 12, 0.34),
+      0 6px 16px -6px rgba(75, 30, 38, 0.14);
+  }
+
+  .rn-hero-plinth {
+    background: linear-gradient(155deg, #F4EFE4 0%, #E7DEC9 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -2px 0 rgba(158, 126, 75, 0.25),
+      0 20px 44px -18px rgba(11, 11, 12, 0.26),
+      0 8px 18px -8px rgba(75, 30, 38, 0.14);
+  }
+
+  .rn-card-3d {
+    background: linear-gradient(165deg, #FBF8F2 0%, #EDE5D6 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(158, 126, 75, 0.22),
+      0 6px 16px -6px rgba(11, 11, 12, 0.12),
+      0 16px 32px -18px rgba(75, 30, 38, 0.14);
+    transform: perspective(1000px) translateZ(0);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease;
+  }
+
+  .group:hover .rn-card-3d {
+    transform: perspective(1000px) translateY(-5px) rotateX(1.1deg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(158, 126, 75, 0.38),
+      0 18px 34px -12px rgba(11, 11, 12, 0.22),
+      0 26px 48px -20px rgba(75, 30, 38, 0.18);
+  }
+
+  /* Tactile bevelled luxury buttons */
+  .rn-btn-noir-3d {
+    background: linear-gradient(180deg, #1F1C1D 0%, #0B0B0C 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(201, 169, 110, 0.34),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.7),
+      0 6px 16px -5px rgba(11, 11, 12, 0.45),
+      0 2px 4px rgba(11, 11, 12, 0.22);
+    transition: transform 150ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+
+  .rn-btn-noir-3d:hover {
+    background: linear-gradient(180deg, #2B2527 0%, #121011 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(201, 169, 110, 0.5),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.75),
+      0 10px 22px -6px rgba(75, 30, 38, 0.35),
+      0 4px 10px -2px rgba(11, 11, 12, 0.32);
+  }
+
+  .rn-btn-noir-3d:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.55),
+      0 2px 6px -2px rgba(11, 11, 12, 0.35);
+  }
+
+  .rn-btn-bordeaux-3d {
+    background: linear-gradient(180deg, #5F2530 0%, #451820 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(226, 195, 139, 0.34),
+      inset 0 -2px 0 rgba(28, 7, 11, 0.65),
+      0 6px 16px -5px rgba(69, 24, 32, 0.45);
+    transition: transform 150ms ease, box-shadow 200ms ease, background 200ms ease;
+  }
+
+  .rn-btn-bordeaux-3d:hover {
+    background: linear-gradient(180deg, #6E2B38 0%, #4E1C26 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(226, 195, 139, 0.46),
+      inset 0 -2px 0 rgba(28, 7, 11, 0.7),
+      0 10px 22px -6px rgba(69, 24, 32, 0.52);
+  }
+
+  .rn-btn-bordeaux-3d:active {
+    transform: translateY(1px);
+  }
+
+  .rn-btn-ivory-3d {
+    background: linear-gradient(180deg, #FCF9F3 0%, #ECE4D5 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(158, 126, 75, 0.25),
+      0 3px 10px -3px rgba(11, 11, 12, 0.14);
+    transition: transform 150ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .rn-btn-ivory-3d:hover {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1E9DA 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(75, 30, 38, 0.22),
+      0 6px 14px -4px rgba(11, 11, 12, 0.18);
+  }
+
+  .rn-btn-ivory-3d:active {
+    transform: translateY(1px);
+  }
+
+  /* Velvet obsidian & bordeaux studio lighting */
+  .rn-atelier-3d {
+    background:
+      radial-gradient(75% 65% at 85% 15%, rgba(95, 37, 48, 0.34) 0%, transparent 65%),
+      radial-gradient(50% 50% at 15% 85%, rgba(158, 126, 75, 0.12) 0%, transparent 70%),
+      linear-gradient(180deg, #131011 0%, #090809 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(201, 169, 110, 0.26),
+      inset 0 -1px 0 rgba(201, 169, 110, 0.18);
+  }
+}
