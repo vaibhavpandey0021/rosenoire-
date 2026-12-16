@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
 import {
@@ -23,9 +24,15 @@ import type {
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT_DIR = path.resolve(process.cwd());
-const DATA_DIR = path.resolve(ROOT_DIR, 'data');
+const ROOT_DIR =
+  path.basename(__dirname) === 'dist' ? path.resolve(__dirname, '..') : __dirname;
+const DEFAULT_DATA_DIR = path.resolve(ROOT_DIR, 'data');
+const DATA_DIR = process.env.DATA_DIR?.trim()
+  ? path.resolve(process.env.DATA_DIR.trim())
+  : DEFAULT_DATA_DIR;
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 
 function resolveDataFile(fileName: string): string {
@@ -111,6 +118,16 @@ function getConfiguredLimits(): Record<MeasurementUnit, MeasurementLimits> {
 
 async function ensureDataFiles(): Promise<void> {
   await fs.promises.mkdir(DATA_DIR, { recursive: true });
+  const defaultProducts = path.resolve(DEFAULT_DATA_DIR, 'products.json');
+  try {
+    await fs.promises.access(PRODUCTS_FILE, fs.constants.F_OK);
+  } catch {
+    if (DATA_DIR !== DEFAULT_DATA_DIR && fs.existsSync(defaultProducts)) {
+      await fs.promises.copyFile(defaultProducts, PRODUCTS_FILE);
+    } else {
+      await fs.promises.writeFile(PRODUCTS_FILE, '[]\n', 'utf8');
+    }
+  }
   for (const filePath of [SIZE_PROFILES_FILE, ORDERS_FILE, ANALYTICS_FILE]) {
     try {
       await fs.promises.access(filePath, fs.constants.F_OK);
@@ -295,11 +312,32 @@ function corsAllowlist(req: express.Request, res: express.Response, next: expres
         // ignore invalid APP_URL
       }
     }
-    const hostHeader = req.headers['x-forwarded-host'] || req.headers.host;
+    if (process.env.ALLOWED_ORIGINS) {
+      for (const rawOrigin of process.env.ALLOWED_ORIGINS.split(',')) {
+        const trimmed = rawOrigin.trim();
+        if (!trimmed) continue;
+        try {
+          allowedOrigins.add(new URL(trimmed).origin);
+        } catch {
+          // ignore invalid entry
+        }
+      }
+    }
+    const rawHostHeader = req.headers['x-forwarded-host'] || req.headers.host;
+    const primaryHost =
+      typeof rawHostHeader === 'string'
+        ? rawHostHeader.split(',')[0].trim().toLowerCase()
+        : Array.isArray(rawHostHeader)
+          ? (rawHostHeader[0] || '').split(',')[0].trim().toLowerCase()
+          : '';
     let sameHostOrigin = false;
-    if (typeof hostHeader === 'string') {
+    if (primaryHost) {
       try {
-        sameHostOrigin = new URL(origin).host === hostHeader;
+        const parsedOrigin = new URL(origin);
+        const primaryHostname = primaryHost.split(':')[0];
+        sameHostOrigin =
+          parsedOrigin.host.toLowerCase() === primaryHost ||
+          parsedOrigin.hostname.toLowerCase() === primaryHostname;
       } catch {
         sameHostOrigin = false;
       }
@@ -1110,23 +1148,44 @@ async function startServer(): Promise<void> {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
-  if (process.env.NODE_ENV === 'production') {
+  const serveProductionBundle = () => {
+    app.use(
+      '/assets',
+      express.static(path.join(DIST_DIR, 'assets'), {
+        maxAge: '30d',
+        immutable: true,
+      }),
+    );
     app.use(express.static(DIST_DIR));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(DIST_DIR, 'index.html'));
     });
+  };
+
+  if (process.env.NODE_ENV === 'production' || process.argv.includes('--prod')) {
+    serveProductionBundle();
   } else {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
+    try {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } catch {
+      serveProductionBundle();
+    }
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`ROSENOIRE server listening on http://0.0.0.0:${PORT}`);
   });
+
+  const shutdown = () => {
+    server.close(() => process.exit(0));
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }
 
 startServer().catch((err) => {

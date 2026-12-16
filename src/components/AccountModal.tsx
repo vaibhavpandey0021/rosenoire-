@@ -103,6 +103,10 @@ export function AccountModal({
         setErrorMessage('Sign-in popup was closed before completing.');
       } else if (msg.includes('popup-blocked')) {
         setErrorMessage('Your browser blocked the sign-in popup. Please allow popups for this site.');
+      } else if (msg.includes('unauthorized-domain')) {
+        setErrorMessage(
+          'This domain must be added under Firebase Console -> Authentication -> Settings -> Authorized domains.',
+        );
       } else {
         setErrorMessage(msg);
       }
